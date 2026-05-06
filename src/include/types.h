@@ -3,7 +3,13 @@
 #define TYPES_H
 
 // Basic game state
+extern int deltaTime; // SUSPECT - Delta time, a.k.a the time between the current and last frame. Convention used not yet understood
 extern int snackCount; // Scooby's current snack count.
+extern int canPause; // SUSPECT - Affects whether or not pausing is possible
+
+// Player state
+extern int entPlayerIsControllable; // SUSPECT - Believed to be a switch for whether or not player control is enabled
+extern int entPlayerIsPopupActive; // SUSPECT - Believed to store whether or not a text popup (e.g dialogue) is active
 
 // Snack gate state
 extern int snackGateNumberOfSnacksToTake; // The number of snacks left for the current snack gate to take from the snack count.
@@ -11,5 +17,16 @@ extern float snackGatePreTimer; // SUSPECT - A timer that ticks down before taki
 extern float snackGatePaid; // The number of snacks already paid to the current snack gate.
 extern void* snackGateObject; // A pointer to the current snack gate object.
 extern void* uRam0036e4d4; // UNKNOWN
+
+// Unknowns
+extern int UNK_357F8C; // UNKNOWN
+extern int UNK_3632F0; // UNKNOWN
+extern int UNK_363340; // UNKNOWN
+extern int UNK_3633B8; // UNKNOWN
+
+extern int unknownScoobyPointerValue2c; // UNKNOWN
+extern int unknownSomethingPointerValue10; // UNKNOWN
+extern int unknownSomethingPointerValue20; // UNKNOWN
+extern int unknownSomethingPointerValue40; // UNKNOWN
 
 #endif

@@ -9,5 +9,9 @@ void entPickupHideSnackGateInfo(void* obj) // SUSPECT - Hides the snack gate pop
 void entPickupUnlockSnackGate(void* obj) // SUSPECT - Unlocks a snack gate after interaction
 uint FUN_002523e8(void); // SUSPECT - Returns the number of snacks to deduct when activating a snack gate
 void playSound(int a, int b, int c, int d, int e, int f, int g) // SUSPECT - Plays a sound, but params are not understood yet
+void laughNotify() // SUSPECT - Triggers a laugh track
+
+// Unknowns
+void optstrcmp() // SUSPECT - Seems to be a heavily optimised string(?) compare func?
 
 #endif

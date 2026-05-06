@@ -3,16 +3,49 @@
 
 // PS2 0x00176150
 // Scooby's update function which runs on every frame
-// WIP - params unknown
+// WIP - params unknown, INCOMPLETE, needs heavy research
 void entPlayerUpdate(float a, int b, int c) {
+
+    // Run snack decrementation
+    entPlayerSnackDecrement();
+
+    // SUSPECT - Seems to set whether or not the player is in a text popup right now
+    if  (entPlayerIsControllable == 0 || canPause != 0) {
+        entPlayerIsPopupActive = 1;
+    }
+    // UNKNOWN
+    UNK_3632F0 = 0;
+    // UNKNOWN (all seems to be laugh related stuff?)
+    if (((entPlayerIsControllable != 0 && unknownScoobyPointerValue2c != 0) || (entPlayerIsControllable == 0 && UNK_3633B8 == 3)) && UNK_357F8C == 0) {
+        // UNKNOWN
+        if (unknownSomethingPointerValue40 == 0) {
+            // UNKNOWN
+            if (unknownSomethingPointerValue10 != 0) {
+                UNK_3632F0 = 2;
+                if (unknownSomethingPointerValue20) {
+                    UNK_3632F0 = 1;
+                }
+                laughNotify();
+            }
+        }
+        else {
+            UNK_3632F0 = 3;
+            laughNotify();
+        }
+    }
+    if (UNK_363340 != 0) {
+        UNK_363340 = UNK_363340 + -1;
+    }
+
+
+
     
 }
 
 // PS2 0x00178650
-// This function runs every frame if Scooby currently 'owes' snacks to a snack gate he has just interacted with
-// Param not fully understood yet
-void entPlayerSnackDecrement(float dt) {
-    // Check if there are any snacks left to take
+// This function runs every frame and pays snacks to a snack gate if Scooby is currently interacting with one
+void entPlayerSnackDecrement() {
+    // Check if we need to pay any snacks
     if (snackGateNumberOfSnacksToTake != 0) {
         // SUSPECT - Send an unknown event to some object
         entEvent(0x3631f8, 8);
@@ -20,7 +53,7 @@ void entPlayerSnackDecrement(float dt) {
         hudShowSnacks();
 
         // Decrement the timer before snacks start ticking down
-        snackGatePreTimer -= dt;
+        snackGatePreTimer -= deltaTime;
 
         // Check if the timer has fully ticked down
         if (snackGatePreTimer <= 0.0f) {
@@ -32,7 +65,7 @@ void entPlayerSnackDecrement(float dt) {
             playSound(1, 1, 0, uRam0036e4d4, 0x80, 2, 0);
 
             // Add to the amount of snacks paid to the gate
-            snackGatePaid += dt * 2.5f;
+            snackGatePaid += deltaTime * 2.5f;
 
             // Check how many snacks to deduct this frame
             int snacksToDeduct = FUN_002523e8();
@@ -68,3 +101,4 @@ void entPlayerSnackDecrement(float dt) {
         }
     }
 }
+
