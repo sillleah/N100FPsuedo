@@ -102,3 +102,101 @@ void entPlayerSnackDecrement() {
     }
 }
 
+// PS2 0x00174940
+// This function gives Scooby health.
+void entPlayerGiveHealth(int health) {
+    // Update health accordingly
+    playerHealth += health;
+    if (playerHealth > 5) {
+        // Clamp to maximum
+        playerHealth = 5;
+    }
+}
+
+// PS2 0x00174a40
+// This function gives Scooby snacks.
+void entPlayerGiveScoobySnack(int num) {
+    // Update snack count
+    snackCount += num;
+    // Update the snack tally for the current level
+    sceneGameStatsTallySnack();
+    // Check if this is the last snack in the current area
+    int isLastSnack = entPickupIsLastSnackInArea();
+    if (isLastSnack != 0) {
+        // Show the 'All Snacks Collected' popup
+        hudShowAllSnacksCollected();
+    }
+}
+
+// PS2 0x00174c10
+// This function attempts to deal damage to Scooby.
+void entPlayerDamage(int source, int amount) {
+    long unkVar4;
+    long unkVar1;
+    int rand;
+    // SUSPECT - Most likely a value to check whether or not Scooby can currently take damage
+    int canBeDamaged;
+    // Currently a placeholder, this variable is very hackily constructed, will investigate later
+    int obj = 0;
+    // UNKNOWN
+    if (UNK_3633DC == 0 || (FUN_0025a400(obj, UNK_34A599) != 0 && FUN_0025a400(obj, UNK_34A5A3) != 0 && FUN_0025a400(obj, UNK_34A5AE) != 0 && FUN_0025a400(obj, UNK_34A5B6) != 0)) {
+        // SUSPECT - Check if Iframes or a text popup are active and set no-damage status if true
+        if (playerIFrames > 0 || entPlayerIsPopupActive > 0) {
+            canBeDamaged = 0;    
+        }
+        // Can be damaged
+        else {
+            // SUSPECT - Potentially clamping health so it doesn't underflow?
+            if (UNK_3632E8 < amount) {
+                amount = UNK_3632E8;
+            }
+            if (UNK_363824 != 0) {
+                UNK_3632E8 -= amount;
+            }
+            // SUSPECT - set attacker?
+            UNK_36333C = source;
+            // Notify enemies that the player was hurt (presumably for boss taunt animations)
+            entVillainPlayerHurt();
+            // UNKNOWN
+            UNK_363338 = 0x3eb33333;
+            if (UNK_3632E8 != 0) {
+                UNK_36337C = 0x40400000;
+                rand = iRand();
+                UNK_363380 = rand % 6;
+            }
+            unkVar1 = UNK_363238;
+            UNK_174DAC = 2;
+            if (UNK_3632E8 == 0) {
+                playerIFrames = 10;
+                if (UNK_3632D8 != 0) {
+                    UNK_3632D8 = 0;
+                    // Some misc pointers, will add later once construction better understood
+                    unkVar1 = UNK_363238
+                    // More misc pointers
+                }
+                entEventAll(0,0,0x33,0);
+                if (UNK_363824 != 0) {
+                    UNK_DEAD4A6B = 1;
+                    // unkVar1 == some pointer
+                    // More pointers get set
+                }
+            }
+            else {
+                playerIFrames = 2;
+            }
+            if (UNK_3634CC != 0) {
+                // Some pointer assignment
+                UNK_3634CC = 0;
+                UNK_3636FC = 0;
+                UNK_363700 = 1.0;
+                UNK_363704 = 0;
+                UNK_363584 = 0;
+            }
+            sceneGameStatsTallyScare();
+            canBeDamaged = 1;
+        }
+    }
+    else {
+        canBeDamaged = 0;
+    }
+}
