@@ -44,7 +44,8 @@ void entPlayerUpdate(float a, int b, int c) {
 
 // PS2 0x00178650
 // This function runs every frame and pays snacks to a snack gate if Scooby is currently interacting with one
-void entPlayerSnackDecrement() {
+// WIP - A few functions still not understood, more research into deltatime
+void entPlayerSnackDecrement(void) {
     // Check if we need to pay any snacks
     if (snackGateNumberOfSnacksToTake != 0) {
         // SUSPECT - Send an unknown event to some object
@@ -104,6 +105,7 @@ void entPlayerSnackDecrement() {
 
 // PS2 0x00174940
 // This function gives Scooby health.
+// COMPLETE
 void entPlayerGiveHealth(int health) {
     // Update health accordingly
     playerHealth += health;
@@ -115,6 +117,7 @@ void entPlayerGiveHealth(int health) {
 
 // PS2 0x00174a40
 // This function gives Scooby snacks.
+// COMPLETE
 void entPlayerGiveScoobySnack(int num) {
     // Update snack count
     snackCount += num;
@@ -130,13 +133,14 @@ void entPlayerGiveScoobySnack(int num) {
 
 // PS2 0x00174c10
 // This function attempts to deal damage to Scooby.
+// WIP - Still lots to do here
 void entPlayerDamage(int source, int amount) {
     long unkVar4;
     long unkVar1;
     int rand;
     // SUSPECT - Most likely a value to check whether or not Scooby can currently take damage
     int canBeDamaged;
-    // Currently a placeholder, this variable is very hackily constructed, will investigate later
+    // UNKNOWN - Currently a placeholder, this variable is very hackily constructed, will investigate later
     int obj = 0;
     // UNKNOWN
     if (UNK_3633DC == 0 || (FUN_0025a400(obj, UNK_34A599) != 0 && FUN_0025a400(obj, UNK_34A5A3) != 0 && FUN_0025a400(obj, UNK_34A5AE) != 0 && FUN_0025a400(obj, UNK_34A5B6) != 0)) {
@@ -171,7 +175,7 @@ void entPlayerDamage(int source, int amount) {
                 if (UNK_3632D8 != 0) {
                     UNK_3632D8 = 0;
                     // Some misc pointers, will add later once construction better understood
-                    unkVar1 = UNK_363238
+                    unkVar1 = UNK_363238;
                     // More misc pointers
                 }
                 entEventAll(0,0,0x33,0);

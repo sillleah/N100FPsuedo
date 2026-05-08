@@ -9,6 +9,10 @@ Unless specified otherwise, psuedocode in this repository can be assumed to be o
 
 **// UNKNOWN** indicates that the purpose or functionality of a function is mostly unknown. In such a case, the psuedocode represents a best attempt to translate the assembly without an understanding of it, and it should not be used as solid evidence to draw any kinds of conclusions about the workings of the game.
 
+**// WIP** indicates that a function is still a work-in-progress, and its current implementation may not be 100% accurate until the function is fully understood.
+
+**// COMPLETE** means that a function is well understood and the psuedocode is comfortably accurate to the original game.
+
 ## Memory Address Markings
 
 Functions and variables in this project are marked by comments that note the ingame memory address of the game's assembly equivalent.

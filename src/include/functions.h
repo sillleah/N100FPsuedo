@@ -14,5 +14,6 @@ void laughNotify() // SUSPECT - Triggers a laugh track
 
 // Unknowns
 void optstrcmp() // SUSPECT - Seems to be a heavily optimised string(?) compare func?
+void unkPtrCall() // Call some unknown function at a pointer somewhere - mainly used as a placeholder while we figure out dynamic functions
 
 #endif
